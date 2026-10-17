@@ -1,0 +1,45 @@
+LUME DRIVE FOR MAC — 0.8.0-beta.1
+Created by Antonio Fradique — More products: https://AntonioFradique.net
+
+ENGLISH
+Requires macOS 13 Ventura or newer. Choose Apple-Silicon for M-series chips or Intel for Intel processors. Find this under Apple menu > About This Mac. Extract the ZIP on the Mac, then move Lume Drive.app to your Applications folder. No installer, Node.js installation or API form is needed.
+This is an unsigned, unnotarized beta built on Windows. Its launch, Keychain integration and Telegram connection have NOT been tested on macOS. macOS may block it or show a warning. Do not turn off macOS security protections. If blocked, record the exact message for troubleshooting; signing/notarization and native validation remain pending.
+Start with + New > Add Telegram account. Enter your phone, Telegram code and 2FA password if enabled. On first connection, the application finds or creates its dedicated private Lume Drive channel. You can choose another private channel manually. This operation requires a working connection and channel creation permission. Existing Windows sessions cannot be transferred; sign in again on Mac. Accounts can be renamed and removed locally without deleting Telegram files.
+English and dark theme are the defaults. Ten interface languages are available. Some technical error messages are currently English or Portuguese.
+Import files or folders, then select them and choose Send to Telegram. Selecting a folder includes all its nested files. Importing keeps references to the originals, without copying them into the app. Moving, deleting or changing an original prevents local use/upload; existing Telegram copies remain. Uploads show per-file and overall progress. After an interrupted or uncertain upload, use Refresh / verify uploads before retrying.
+This beta supports uploads and individual backup files up to 512 MiB, regardless of Telegram account tier. This is an application limit, not Telegram's Premium limit. Libraries support up to 10,000 entries; backup archives up to 2 GiB. Telegram browsing shows Lume Drive metadata-compatible messages; it does not index every arbitrary channel file. Folder organization is local in this beta. There is no automatic Windows library or backup migration.
+Local backup is manual: choose Create local backup and a destination. It copies library file contents, including references, so originals must remain available. Accounts and Telegram session secrets are excluded. Restore accepts this Mac beta's ZIP format and imports a new folder without replacing the current library. Restored files are real local copies and take disk space. Existing settings are retained.
+Remote previews download a temporary verified copy. Closing the viewer or finishing playback removes it. If the app crashes, it removes leftover temporary transfer files on the next launch. Media support depends on the format/codecs; unsupported formats can be saved. Downloads keep the copy you explicitly choose to save. Share forwards inside Telegram without downloading. Local previews read the original and never delete it.
+Library, preferences and protected sessions live outside the .app in ~/Library/Application Support/Lume Drive/library. Replacing the application preserves that folder. Session encryption uses macOS Keychain; allow access only when requested by the trusted Lume Drive application. This still needs native validation. Never share your profile folder. These distribution ZIPs contain no personal library or authenticated accounts.
+
+PORTUGUÊS
+Requer macOS 13 ou posterior. Em Apple > Acerca deste Mac, verifica se aparece um chip Apple M (Apple-Silicon) ou um processador Intel. Extrai o ZIP no Mac e coloca Lume Drive.app em Aplicações. Não há instalador nem formulário de APIs.
+Beta sem assinatura Apple nem notarização, criada em Windows e ainda não testada num Mac. O macOS pode bloquear a abertura. Não desatives as proteções do sistema; comunica a mensagem exata se houver um bloqueio.
+Em + Novo > Adicionar conta Telegram, usa o telefone, código e senha 2FA quando existir. É necessário autenticar novamente no Mac. A aplicação procura ou cria o canal privado Lume Drive e permite mudar de canal. Remover uma conta não apaga os ficheiros no Telegram.
+Importar mantém referências aos originais. Selecionar uma pasta para envio inclui as subpastas. O backup local é manual e restaura numa pasta nova; não inclui sessões. Pré-visualizações remotas usam uma cópia temporária, removida ao fechar ou terminar a reprodução. Depois de um encerramento inesperado, a limpeza acontece no próximo arranque.
+Limites desta beta: 512 MiB por ficheiro enviado ou incluído no backup, 2 GiB por backup e 10 000 entradas na biblioteca. As pastas são organizadas localmente. A listagem Telegram reconhece mensagens com metadados compatíveis do Lume Drive. Não existe migração automática da biblioteca nem dos backups Windows. Consulta os pormenores em inglês acima.
+Os dados ficam em ~/Library/Application Support/Lume Drive/library, fora da aplicação. Substituir a .app preserva-os. A proteção das sessões usa o Porta-chaves do macOS, ainda por validar num Mac. Não partilhes essa pasta.
+
+ESPAÑOL
+macOS 13 o posterior. Elige Apple-Silicon (chip M) o Intel en Apple > Acerca de este Mac. Extrae el ZIP y mueve la app a Aplicaciones. Beta sin firma ni notarización, todavía no probada en Mac; puede bloquearse. No desactives la seguridad. Añade tu cuenta con teléfono, código y 2FA. El backup local es manual y excluye sesiones. Límite: 512 MiB por archivo, 2 GiB por backup; carpetas locales y sin migración automática de Windows. Consulta los detalles en inglés.
+
+FRANÇAIS
+macOS 13 ou version ultérieure. Choisissez Apple-Silicon (puce M) ou Intel dans Apple > À propos de ce Mac. Décompressez le ZIP et déplacez l’app dans Applications. Bêta non signée et non notariée, pas encore testée sur Mac ; l’ouverture peut être bloquée. Ne désactivez pas la sécurité. Connectez-vous avec téléphone, code et mot de passe 2FA. Sauvegarde locale manuelle, sans sessions. Limites : 512 Mio par fichier, 2 Gio par sauvegarde ; dossiers locaux, aucune migration Windows automatique. Détails en anglais ci-dessus.
+
+हिन्दी
+macOS 13 या नया चाहिए। Apple > About This Mac में M चिप के लिए Apple-Silicon, अन्यथा Intel चुनें। ZIP खोलकर ऐप को Applications में रखें। यह बिना हस्ताक्षर और बिना नोटरीकरण वाला बीटा है, Mac पर परीक्षण नहीं हुआ; सिस्टम इसे रोक सकता है। सुरक्षा बंद न करें। फोन, कोड और आवश्यक होने पर 2FA से प्रवेश करें। स्थानीय बैकअप मैन्युअल है, सत्र शामिल नहीं हैं। सीमा: प्रति फ़ाइल 512 MiB, प्रति बैकअप 2 GiB। फ़ोल्डर स्थानीय हैं; Windows से स्वचालित माइग्रेशन नहीं है। ऊपर अंग्रेज़ी में विवरण देखें।
+
+العربية
+يتطلب macOS 13 أو أحدث. اختر Apple-Silicon لشريحة M أو Intel حسب «حول هذا الـ Mac». فك ضغط ZIP وانقل التطبيق إلى التطبيقات. هذه نسخة تجريبية غير موقعة وغير موثقة ولم تُختبر على Mac؛ قد يمنع النظام فتحها. لا تعطّل وسائل الحماية. سجّل الدخول بالهاتف والرمز وكلمة مرور التحقق بخطوتين إن وجدت. النسخ الاحتياطي المحلي يدوي ولا يتضمن الجلسات. الحد 512 MiB للملف و2 GiB للنسخة الاحتياطية. المجلدات محلية ولا يوجد ترحيل تلقائي من Windows. التفاصيل بالإنجليزية أعلاه.
+
+中文
+需要 macOS 13 或更新版本。在苹果菜单“关于本机”中确认芯片：M 系列请选择 Apple-Silicon，Intel 请选择 Intel。在 Mac 上解压 ZIP，将应用移入“应用程序”。这是未经签名和公证的测试版，尚未在 Mac 上测试，系统可能阻止打开。请勿关闭系统安全保护。使用手机号、验证码及可选的两步验证密码登录。手动本地备份不包含登录会话。每个文件上限 512 MiB，每个备份上限 2 GiB。文件夹仅在本地组织，不支持自动迁移 Windows 数据。详细说明见上方英文部分。
+
+বাংলা
+macOS 13 বা নতুন সংস্করণ প্রয়োজন। Apple > About This Mac-এ M চিপ হলে Apple-Silicon, অন্যথায় Intel বেছে নিন। ZIP খুলে অ্যাপটি Applications-এ রাখুন। এটি স্বাক্ষর ও নোটারাইজেশনবিহীন বেটা, Mac-এ পরীক্ষা করা হয়নি; সিস্টেম চালু করতে বাধা দিতে পারে। নিরাপত্তা বন্ধ করবেন না। ফোন, কোড এবং প্রয়োজনে 2FA দিয়ে প্রবেশ করুন। স্থানীয় ব্যাকআপ ম্যানুয়াল, সেশন অন্তর্ভুক্ত নয়। প্রতি ফাইল 512 MiB ও প্রতি ব্যাকআপ 2 GiB সীমা। ফোল্ডার স্থানীয়; Windows থেকে স্বয়ংক্রিয় স্থানান্তর নেই। বিস্তারিত উপরের ইংরেজি অংশে।
+
+РУССКИЙ
+Нужна macOS 13 или новее. В меню Apple > Об этом Mac проверьте процессор: для чипа M выберите Apple-Silicon, для Intel — Intel. Распакуйте ZIP на Mac и перенесите приложение в «Программы». Это неподписанная и ненотаризованная бета, ещё не проверенная на Mac; система может блокировать запуск. Не отключайте защиту. Вход по телефону, коду и паролю 2FA, если включён. Локальное резервное копирование запускается вручную и не включает сеансы. Ограничения: 512 МиБ на файл и 2 ГиБ на архив. Папки локальные; автоматического переноса данных Windows нет. Подробности выше на английском.
+
+BAHASA INDONESIA
+Memerlukan macOS 13 atau lebih baru. Periksa Apple > About This Mac: pilih Apple-Silicon untuk chip M atau Intel untuk prosesor Intel. Ekstrak ZIP di Mac dan pindahkan app ke Applications. Ini beta tanpa tanda tangan dan notarisasi, belum diuji di Mac; sistem mungkin memblokirnya. Jangan nonaktifkan perlindungan keamanan. Masuk memakai telepon, kode, dan kata sandi 2FA jika aktif. Backup lokal dilakukan manual tanpa sesi login. Batas: 512 MiB per file dan 2 GiB per backup. Folder bersifat lokal; tidak ada migrasi Windows otomatis. Rincian tersedia dalam bahasa Inggris di atas.

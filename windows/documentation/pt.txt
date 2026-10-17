@@ -1,0 +1,72 @@
+Lume Drive 0.7.2 — Português (Portugal)
+
+0.7.1: O menu + Novo inclui Adicionar conta Telegram e abre diretamente o formulário de telefone, sem ligação automática. O tema escuro é o predefinido nas novas utilizações; uma escolha de tema já guardada é preservada.
+
+NOVO VISUAL 0.7.0
+Menu lateral, pesquisa no topo, painéis arredondados e ações azuis. Os detalhes aparecem ao selecionar ficheiros. Documentos, Imagens, Multimédia e Pastas permitem filtrar ou abrir a respetiva vista. O botão Novo dá acesso à importação e à criação de pastas.
+A roda dentada abre Definições: Contas Telegram, Backup local, Aparência, Armazenamento e Sobre. Gerir contas e canais abre os controlos existentes de autenticação e escolha do canal; consultar esta página não estabelece ligação. O backup continua local e manual. Os temas Claro, Escuro e Sistema são guardados no perfil deste utilizador Windows; Sistema acompanha o tema do Windows. Armazenamento apresenta contagens da biblioteca local e distingue cópias de referências, sem estimar o total guardado na cloud.
+A aplicação mantém os dez idiomas, inglês inicial, o crédito de Antonio Fradique e a ligação ao site. Continua portátil. Ao atualizar, preserva a pasta data da versão anterior; as contas e a preferência de aparência ficam no perfil Windows.
+
+Criado por Antonio Fradique
+Mais Produtos em https://AntonioFradique.net
+
+COMEÇAR
+1. Extrai toda a pasta do ZIP para uma pasta onde possas guardar ficheiros.
+2. Abre LumeDrive.exe. Mantém as pastas telegram e runtime junto do executável.
+3. Abre Telegram na aplicação, introduz o número com indicativo e escolhe «Continuar com o telefone». Introduz o código recebido e a palavra-passe 2FA, se pedida.
+4. Se não houver destino guardado, a aplicação procura ou cria um canal privado Lume Drive após autenticação. Podes escolher outro canal privado.
+5. Clica em «Atualizar / verificar envios» para consultar os ficheiros. Usa «Mais antigos» para percorrer o histórico. A atualização é manual. Para descarregar uma cópia, usa «Guardar selecionado na biblioteca…».
+
+Não precisas de configurar API ID/API hash, executar ConfigureTelegram.exe ou instalar Node.js. A identificação da aplicação e o componente de execução estão incluídos. Desafios de autenticação por email ainda não são suportados.
+
+CONTAS E DADOS
+Podes guardar várias contas e renomeá-las. Só uma conta fica ligada de cada vez. Ao reabrir, seleciona a conta e clica em «Ligar conta selecionada». Desligar conserva a sessão guardada; remover a conta deste computador remove apenas a sessão local. Nenhuma destas ações apaga ficheiros no Telegram. Para revogar a autorização no servidor, usa Definições > Dispositivos no Telegram.
+
+Partilha apenas o ZIP original. A aplicação continua portátil, sem instalador. As contas, os nomes e o canal escolhido ficam protegidos para o teu utilizador Windows em %LOCALAPPDATA%\LumeDrive\profile, fora da pasta do programa. Substituir a pasta do programa deixa de apagar as sessões guardadas; escolhe a conta e liga-a. A proteção não permite transportar sessões para outro utilizador ou computador, e uma sessão revogada pelo Telegram exige nova autenticação.
+Na primeira atualização, fecha a versão antiga. Na nova, abre Telegram > Recuperar contas de uma versão anterior… e seleciona a pasta antiga ou a sua pasta data. As contas existentes são preservadas. Se data já estiver ao lado do novo executável e ainda não existir um perfil permanente, a recuperação é automática. Faz isto antes de apagar a pasta antiga; se as sessões já foram apagadas, autentica-te novamente uma vez.
+A biblioteca local continua em data e não está cifrada. Preserva essa pasta ou cria um backup antes de apagar uma versão antiga. O backup do menu inclui apenas a biblioteca, sem contas nem configurações. Nunca partilhes uma pasta utilizada nem o perfil permanente. Remover uma conta afeta o perfil deste utilizador em todas as novas versões; não apaga ficheiros no Telegram.
+
+LIMITES E REQUISITOS
+Windows 10/11 x64 com .NET Framework 4.8; não necessita de administrador. Executável sem assinatura digital. Validação offline nesta máquina; ligação real, transferências reais e outros computadores não foram validados nesta entrega.
+
+Limite de 512 MiB por ficheiro, incluindo Premium; uma transferência de cada vez. Só aparecem documentos com metadados Lume Drive desta versão. Escolher o mesmo canal permite voltar a listá-los; não reconstrói as pastas locais nem descarrega automaticamente. Mudar de canal não move nem apaga conteúdo. Não há migração automática de Mensagens guardadas. Um envio interrompido pode ficar incerto: verifica antes de repetir e não alteres o histórico para forçar reenvios. Outros membros do canal podem ver os ficheiros; a aplicação não acrescenta cifragem à cloud.
+
+A identificação API integrada pode ser extraída do executável; não é uma sessão e não dá acesso, por si só, à conta pessoal de quem registou a aplicação.
+
+Dez idiomas: PT, EN, ES, FR, HI, AR, ZH simplificado, BN, RU e ID. Traduções sem revisão por falantes nativos. Node.js 24.14.1 e licença em runtime/LICENSE; teleproto 1.230.1 e licenças das dependências em telegram/node_modules. O TeleDrive original não está incluído.
+
+BACKUP LOCAL
+Cria uma cópia quando quiseres e escolhe onde guardar. Não há backups automáticos.
+
+Inclui os ficheiros da biblioteca local, as pastas, os favoritos, o arquivo e o lixo. Não inclui sessões Telegram nem ficheiros que existam apenas no canal. O ZIP não é encriptado.
+
+Restaurar numa nova pasta? Os ficheiros atuais e as contas Telegram serão preservados.
+
+O inglês é o idioma inicial nas novas instalações; uma escolha anterior é preservada. O backup é manual: escolhe Backup no menu, depois criar ou restaurar, e seleciona o ficheiro e a localização. Limite: 100 GiB de conteúdo e 10000 elementos no total da biblioteca restaurada. A restauração precisa de espaço livre para duas cópias do conteúdo. Para incluir ficheiros do Telegram, descarrega-os primeiro para a biblioteca. Se o canal não puder ser criado ou houver dúvida sobre uma tentativa anterior, escolhe um canal privado existente; a aplicação não repete automaticamente a criação.
+
+Não foi possível confirmar a criação do canal. Usa Preparar canal Lume Drive ou escolhe um canal existente.
+
+VISUALIZAR, GUARDAR E PARTILHAR
+Na lista do canal, seleciona um ficheiro e escolhe Visualizar / reproduzir. Primeiro é descarregada e verificada uma cópia temporária completa; não é streaming nem uma importação para a biblioteca. A cópia é apagada ao fechar o visualizador ou no fim da reprodução. Após uma interrupção da aplicação, a limpeza é repetida no arranque seguinte. Se um ficheiro estiver bloqueado, aparece um aviso e a limpeza será tentada novamente.
+Guardar cópia permite escolher um local permanente. Essa cópia e os ficheiros guardados na biblioteca não são apagados ao fechar. Um ficheiro existente não é substituído: escolhe outro nome.
+Suporta imagens até 20 MiB, PDF até 32 MiB, texto simples (primeiros 200000 caracteres) e áudio/vídeo compatível com os codecs deste Windows. O limite geral continua a ser 512 MiB por ficheiro. Outros formatos podem ser guardados, mas não abertos dentro da aplicação. HTML e código são apresentados como texto, sem execução.
+Partilhar no Telegram mostra até 200 conversas e pede confirmação do destinatário. O Telegram envia uma cópia sem download local. As permissões do canal e do destinatário podem impedir a partilha. Se o resultado for incerto, verifica a conversa antes de repetir; a aplicação não reenvia automaticamente. Copiar ligação cria uma ligação à mensagem que só funciona para quem tem acesso ao canal privado.
+
+
+REFERÊNCIAS E ORGANIZAÇÃO
+Ao importar ou arrastar ficheiros do Explorador, a biblioteca guarda por predefinição uma referência ao original, sem duplicar o conteúdo em blobs. No diálogo Importar podes escolher criar uma cópia local. Para uma cópia antiga em blobs, escolhe Usar ficheiro original e indica o original: só depois de verificar que é idêntico será removida a cópia da biblioteca. Não apagues blobs manualmente.
+Se moveres ou apagares o original fora da aplicação, ou desligares a unidade, a referência pode ficar indisponível. Ao selecionar o ficheiro, os detalhes mostram o aviso; é atualizado periodicamente enquanto a janela está ativa. Usa Usar ficheiro original para localizar uma cópia idêntica. Cópias já enviadas com sucesso ao Telegram continuam no canal: confirma em Telegram > Atualizar / verificar envios. O aviso não confirma que houve um envio.
+Arrasta elementos da biblioteca para uma pasta para os organizar. O menu Pastas inclui as pastas ativas. O botão direito apresenta as mesmas ações dos detalhes. Na lixeira, Apagar definitivamente remove os elementos e as cópias pertencentes à biblioteca, após confirmação. Não apaga originais externos, backups ou ficheiros no Telegram. Estas pastas organizam apenas a biblioteca local.
+Um backup manual inclui o conteúdo das referências disponíveis e restaura cópias independentes. Se faltar um original, o backup falha sem criar um arquivo incompleto. Enviar para o Telegram requer espaço para uma cópia temporária verificada, apagada após o envio; visualizar conteúdo remoto também usa uma cópia temporária. A biblioteca com referências requer a versão 0.6.0 ou posterior. Mantém data ao atualizar, além do perfil de contas que já fica fora da pasta do programa.
+
+
+NOVIDADES 0.6.2
+O cartão Pastas aparece ao lado de Documentos, Imagens e Multimédia; clicar abre as pastas ativas. Na biblioteca, usa Ctrl/Shift para selecionar vários ficheiros ou pastas e Enviar seleção para Telegram. Uma pasta inclui todos os ficheiros das subpastas, exceto os que estão na lixeira. Seleções sobrepostas não repetem o mesmo ficheiro. Pastas vazias não enviam ficheiros; o canal recebe ficheiros individuais, sem recriar a estrutura de pastas.
+Revê a lista completa, a conta, o canal e o tamanho antes de confirmar. Os envios são sequenciais e mantêm o limite de 512 MiB por ficheiro. Uma falha ou interrupção para o lote; os envios confirmados saem da seleção e os restantes não são retomados automaticamente. Um resultado incerto deve ser verificado antes de repetir. O histórico local mantém o limite de 1000 envios.
+Na janela Telegram do Lume Drive, Visualizar / reproduzir, Guardar cópia, Partilhar no Telegram e Copiar ligação ficam no rodapé, acessíveis mesmo ao deslocar a lista. Seleciona primeiro um ficheiro do canal. Visualizar continua a usar uma cópia temporária eliminada ao fechar; Guardar cópia cria uma cópia permanente por escolha explícita.
+Novos envios identificam áudio e vídeo pelos conteúdos. Áudio reconhecido recebe os atributos do leitor; vídeo MP4/H.264 válido recebe atributos de vídeo. Imagens reconhecidas e PDF usam o tipo correto. Os bytes originais não são convertidos. Formatos desconhecidos ou sem metadados válidos continuam como documentos. A apresentação e reprodução dependem do cliente Telegram e dos codecs.
+Os ficheiros já enviados não mudam automaticamente. Para obter a nova apresentação é necessário um novo envio explícito; a cópia antiga é preservada. Os botões do Telegram oficial pertencem a esse programa, incluindo encaminhar/partilhar. O Telegram pode descarregar dados para a própria cache e o Lume Drive não controla a sua limpeza. Não é garantida reprodução sem download ou de qualquer formato.
+Leitura de metadados incluída: music-metadata 12.2.1 e file-type 21.3.4, com licenças em telegram/node_modules. Não é necessário instalar ferramentas de multimédia. Testes locais com ficheiros artificiais e envios simulados; sem ligação real ao Telegram.
+
+PROGRESSO DO ENVIO
+Durante o upload, a barra mostra a percentagem e os bytes enviados do ficheiro atual. Uma segunda barra mostra o progresso total dos ficheiros selecionados. A preparação e a confirmação no Telegram têm estados próprios. O total só chega a 100% depois de todos os envios serem confirmados; se houver uma interrupção, verifica o estado antes de repetir.

@@ -1,0 +1,15 @@
+{
+  "name": "lume-drive-telegram",
+  "version": "0.7.2",
+  "private": true,
+  "description": "Private stdio Telegram adapter for Lume Drive",
+  "license": "UNLICENSED",
+  "dependencies": {
+    "file-type": "21.3.4",
+    "music-metadata": "12.2.1",
+    "teleproto": "1.230.1"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.cjs"
+  }
+}

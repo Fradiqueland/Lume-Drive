@@ -1,0 +1,32 @@
+Lume Drive Mac 0.8.0-beta.1 — build and verification
+
+Source is separate from the Windows WPF application. Runtime: Electron 44.9.0, Telegram adapter: teleproto 1.230.1. package-lock.json pins the dependency graph. npm audit --omit=dev reported zero known vulnerabilities at build time; this does not establish absence of vulnerabilities.
+
+Build:
+1. Use a clean copy of this source with Node.js >=22.12 and npm. Run npm ci --ignore-scripts. Explicitly install the pinned Electron binary with node node_modules/electron/install.js.
+2. Supply app-registration.json containing only the application's ApiId and ApiHash. These are the publisher's Telegram application registration, not a user's account/session. Never copy accounts.encrypted, application.dpapi, catalog.json or personal data into staging or a release. The local Windows distribution's protected registration was reused for this build without displaying its values.
+3. Run npm test. All 45 offline tests passed on Windows, including real worker loading, fake Telegram transport, exact media bytes, identity validation, upload uncertainty, reference imports, recursive selection and bounded backup restore. They do not validate live Telegram.
+4. node build-mac.cjs creates a NEW staging directory and release directory for darwin arm64 and x64. Existing staging must be archived or a fresh source directory used. The build deliberately fails rather than overwriting an existing staging directory. Dependencies are installed per target with --os=darwin --cpu=<architecture> so Windows native modules are never shipped.
+5. python package-mac.py refreshes the application sources, adds the L icon and README, verifies Mach-O CPU types, and writes two NEW ZIPs to Desktop. It preserves relative symlinks and Unix executable bits. Existing ZIPs are never overwritten. No Python third-party packages are required. SHA256.txt and evidence/releases.json record the final outputs.
+
+Offline Electron verification:
+electron . --smoke <NEW-ABSOLUTE-EVIDENCE-DIRECTORY>
+This uses a separate synthetic profile, blocks account connection, loads the real adapter worker without connecting, checks dark/English defaults, selection behavior, account action, manual backup UI, ten languages and Arabic direction, and captures main.png. It ran successfully using Electron for Windows. No actual Telegram session was read or modified.
+
+Packaging checks:
+- Apple Silicon and Intel main executables plus cifrante native modules have the expected Mach-O CPU type.
+- 14 relative framework symlinks and 30 executable Mach-O files per archive retain appropriate ZIP attributes.
+- ZIP CRC integrity, main source consistency, minimum macOS 13, registration field whitelist and absence of account/library state are checked.
+- The standard third-party Electron and npm license files remain in the distributions.
+
+Pending native verification:
+- Actual startup on macOS 13+ for each architecture, native dialogs and drag/drop.
+- Keychain persistence across app restarts and upgrades, consistent publisher signing identity.
+- Real Telegram phone/code/2FA, private channel discovery/creation, upload/list/preview/share and cancellation, with explicit account authorization.
+- Codec/PDF playback and removal of temporary files on macOS.
+- Developer ID signing and Apple notarization. These Windows-built packages have neither. Electron Packager retains upstream runtime binaries, but skips Mac-only integrity-digest re-signing on Windows. Do not enable integrity-digest enforcement or alter signed runtime binaries without a macOS signing step.
+
+Use a Mac and the normal Electron signing/notarization workflow before a public stable release. Do not disable Gatekeeper, remove quarantine recursively, or claim a verified publisher for these beta builds.
+
+Known scope:
+This initial Mac port uses a separate profile and local folder hierarchy. It does not migrate Windows libraries/backups or implement a shared cloud folder manifest. Uploads are capped at 512 MiB in the reused adapter. User-facing technical failures are not yet fully translated. See README-MAC.txt for user instructions and limits.

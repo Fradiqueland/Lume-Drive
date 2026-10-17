@@ -1,0 +1,18 @@
+Definições|Settings|Ajustes|Paramètres|सेटिंग्स|الإعدادات|设置|সেটিংস|Настройки|Pengaturan
+Aparência|Appearance|Apariencia|Apparence|दिखावट|المظهر|外观|চেহারা|Оформление|Tampilan
+Armazenamento|Storage|Almacenamiento|Stockage|संग्रहण|التخزين|存储|স্টোরেজ|Хранилище|Penyimpanan
+Sobre|About|Acerca de|À propos|परिचय|حول|关于|সম্পর্কে|О приложении|Tentang
+Novo|New|Nuevo|Nouveau|नया|جديد|新建|নতুন|Создать|Baru
+Biblioteca local|Local library|Biblioteca local|Bibliothèque locale|स्थानीय लाइब्रेरी|المكتبة المحلية|本地文件库|স্থানীয় লাইব্রেরি|Локальная библиотека|Pustaka lokal
+Conta guardada neste computador|Account saved on this computer|Cuenta guardada en este equipo|Compte enregistré sur cet ordinateur|इस कंप्यूटर पर सहेजा गया खाता|حساب محفوظ على هذا الكمبيوتر|保存在此电脑上的账户|এই কম্পিউটারে সংরক্ষিত অ্যাকাউন্ট|Аккаунт сохранён на этом компьютере|Akun tersimpan di komputer ini
+Gerir contas e canais…|Manage accounts and channels…|Gestionar cuentas y canales…|Gérer les comptes et les canaux…|खाते और चैनल प्रबंधित करें…|إدارة الحسابات والقنوات…|管理账户和频道…|অ্যাকাউন্ট ও চ্যানেল পরিচালনা করুন…|Управление аккаунтами и каналами…|Kelola akun dan kanal…
+Backup manual|Manual backup|Copia de seguridad manual|Sauvegarde manuelle|मैन्युअल बैकअप|نسخ احتياطي يدوي|手动备份|ম্যানুয়াল ব্যাকআপ|Резервное копирование вручную|Cadangan manual
+Criar ou restaurar backup…|Create or restore backup…|Crear o restaurar copia…|Créer ou restaurer une sauvegarde…|बैकअप बनाएँ या बहाल करें…|إنشاء نسخة احتياطية أو استعادتها…|创建或恢复备份…|ব্যাকআপ তৈরি বা পুনরুদ্ধার করুন…|Создать или восстановить копию…|Buat atau pulihkan cadangan…
+Escolhe o tema da aplicação.|Choose the app theme.|Elige el tema de la aplicación.|Choisissez le thème de l’application.|ऐप की थीम चुनें।|اختر مظهر التطبيق.|选择应用主题。|অ্যাপের থিম বাছুন।|Выберите тему приложения.|Pilih tema aplikasi.
+Tema|Theme|Tema|Thème|थीम|السمة|主题|থিম|Тема|Tema
+Claro|Light|Claro|Clair|हल्का|فاتح|浅色|হালকা|Светлая|Terang
+Escuro|Dark|Oscuro|Sombre|गहरा|داكن|深色|গাঢ়|Тёмная|Gelap
+Sistema|System|Sistema|Système|सिस्टम|النظام|系统|সিস্টেম|Системная|Sistem
+Cópias na biblioteca|Copies in the library|Copias en la biblioteca|Copies dans la bibliothèque|लाइब्रेरी में प्रतियाँ|النسخ في المكتبة|文件库中的副本|লাইব্রেরিতে কপি|Копии в библиотеке|Salinan di pustaka
+Atualizar contagem|Refresh counts|Actualizar recuento|Actualiser les compteurs|गिनती अपडेट करें|تحديث الأعداد|刷新计数|গণনা হালনাগাদ করুন|Обновить подсчёт|Perbarui jumlah
+Pesquisar ficheiros|Search files|Buscar archivos|Rechercher des fichiers|फ़ाइलें खोजें|البحث عن ملفات|搜索文件|ফাইল খুঁজুন|Поиск файлов|Cari file

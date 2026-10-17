@@ -1,0 +1,72 @@
+Lume Drive 0.7.2 — English
+
+0.7.1: The + New menu includes Add Telegram account and opens the phone form directly, without connecting automatically. Dark is the default theme for new profiles; an existing saved theme choice is preserved.
+
+NEW LOOK 0.7.0
+Sidebar navigation, top search, rounded panels and blue actions. Details appear when selecting files. Documents, Images, Media and Folders filter or open the corresponding view. New opens import and folder creation.
+The gear opens Settings: Telegram accounts, Local backup, Appearance, Storage and About. Manage accounts and channels opens the existing login and channel controls; viewing settings does not connect. Backup remains local and manual. Light, Dark and System themes are saved in this Windows user’s profile; System follows Windows appearance. Storage shows local library counts and distinguishes copies from references, without estimating cloud totals.
+Ten languages, initial English, Antonio Fradique’s credit and website link remain available. The app stays portable. Preserve the previous version’s data folder when updating; accounts and appearance preferences stay in the Windows profile.
+
+Created by Antonio Fradique
+More products at https://AntonioFradique.net
+
+GETTING STARTED
+1. Extract the entire ZIP folder to a location where you can save files.
+2. Open LumeDrive.exe. Keep the telegram and runtime folders beside the executable.
+3. Open Telegram in the app, enter your number with its country code and select “Continue with phone”. Enter the code you receive and your 2FA password if requested.
+4. If no destination is saved, the app finds or creates a private Lume Drive channel after sign-in. You can choose another private channel.
+5. Click “Refresh / verify uploads” to list files. Use “Older” to browse the history. Refreshing is manual. To download a copy, select “Save selected to library…”.
+
+You do not need to configure an API ID/API hash, run ConfigureTelegram.exe or install Node.js. The application identity and runtime are included. Email authentication challenges are not yet supported.
+
+ACCOUNTS AND DATA
+You can save and rename multiple accounts. Only one account connects at a time. After reopening, select your account and click “Connect selected account”. Disconnecting keeps the saved session; removing an account from this computer removes only its local session. Neither action deletes Telegram files. To revoke server authorisation, use Settings > Devices in Telegram.
+
+Share only the original ZIP. The app remains portable, with no installer. Accounts, aliases and the chosen channel are protected for your Windows user in %LOCALAPPDATA%\LumeDrive\profile, outside the program folder. Replacing the program folder no longer deletes saved sessions; select an account and connect. Protected sessions cannot be transferred to another Windows user or computer, and Telegram may revoke a session and require sign-in again.
+For the first upgrade, close the old version. In the new one, open Telegram > Recover accounts from a previous version… and select the old folder or its data folder. Existing accounts are preserved. If data is already beside the new executable and no permanent profile exists yet, recovery is automatic. Do this before deleting the old folder; if sessions have already been deleted, sign in again once.
+The local library remains in data and is not encrypted. Preserve that folder or create a backup before deleting an old version. Menu backup includes only the library, without accounts or settings. Never share a used folder or the permanent profile. Removing an account affects this user's profile across all new versions; it does not delete Telegram files.
+
+LIMITS AND REQUIREMENTS
+Windows 10/11 x64 with .NET Framework 4.8; no administrator access required. The executable is unsigned. Validated offline on this machine; live login, live transfers and other computers were not validated for this release.
+
+Limit: 512 MiB per file, including Premium; one transfer at a time. Only documents with this version’s Lume Drive metadata appear. Selecting the same channel lets you list them again; it does not rebuild local folders or download automatically. Switching channels neither moves nor deletes content. No automatic migration from Saved Messages. An interrupted upload may have an uncertain outcome: verify before retrying and do not edit the history to force retries. Other channel members can see files; the app adds no cloud encryption.
+
+The embedded API identity can be extracted from the executable; it is not a session and does not itself grant access to the registrant’s personal account.
+
+Ten languages: PT, EN, ES, FR, HI, AR, simplified ZH, BN, RU and ID. Translations have not been reviewed by native speakers. Node.js 24.14.1 and licence in runtime/LICENSE; teleproto 1.230.1 and dependency licences in telegram/node_modules. The original TeleDrive is not included.
+
+LOCAL BACKUP
+Create a copy when you choose and select where to save it. There are no automatic backups.
+
+Includes local library files, folders, favourites, archive and trash. Excludes Telegram sessions and files stored only in the channel. The ZIP is not encrypted.
+
+Restore into a new folder? Current files and Telegram accounts will be preserved.
+
+English is the default for new installations; a saved language is preserved. Backup is manual: choose Backup in the menu, then create or restore, and select the file and location. Limit: 100 GiB of content and 10000 total items in the restored library. Restore needs free space for two copies of the content. Download Telegram files to the library first to include them. If channel creation fails or a previous attempt is uncertain, select an existing private channel; the app does not automatically repeat creation.
+
+Channel creation could not be confirmed. Use Set up Lume Drive channel or choose an existing channel.
+
+VIEW, SAVE AND SHARE
+Select a file in the channel list and choose View / play. A complete temporary copy is downloaded and verified first; this is not streaming or an import into the library. The copy is deleted when the viewer closes or playback ends. After an app interruption, cleanup runs again at the next launch. A locked file produces a warning and cleanup will be retried.
+Save copy lets you choose a permanent location. That copy and files saved to the library are kept when you close the viewer. Existing files are not overwritten: choose another name.
+Supports images up to 20 MiB, PDF up to 32 MiB, plain text (first 200000 characters) and audio/video supported by this Windows installation's codecs. The overall limit remains 512 MiB per file. Other formats can be saved but cannot be opened inside the app. HTML and code are shown as text without execution.
+Share on Telegram shows up to 200 chats and asks you to confirm the recipient. Telegram sends a copy without a local download. Channel and recipient permissions may prevent sharing. If delivery is uncertain, check the chat before retrying; the app does not resend automatically. Copy link creates a message link that only works for people with access to the private channel.
+
+
+REFERENCES AND ORGANIZATION
+Importing or dragging files from Explorer now stores references to the originals by default, without duplicating content in blobs. Select the local-copy option in Import if you want a copy. For an older blob copy, choose Use original file and locate the original: the library copy is removed only after verifying identical content. Do not delete blobs manually.
+Moving or deleting an original outside the app, or disconnecting its drive, may make its reference unavailable. Select the file to see the warning in details; it updates periodically while the window is active. Use original file can locate an identical copy. Copies successfully uploaded to Telegram remain in the channel: check Telegram > Refresh / verify uploads. The warning does not confirm that an upload occurred.
+Drag library items onto a folder to organize them. Folders lists active folders. Right-click offers the same actions as details. In Trash, Delete permanently removes the entries and library-owned copies after confirmation. External originals, backups and Telegram files are preserved. Folder organization applies only to the local library.
+A manual backup includes available referenced content and restores independent copies. Missing originals cause backup to fail without leaving an incomplete archive. Sending to Telegram needs space for a verified temporary copy, deleted after upload; remote viewing also uses temporary storage. A library with references requires version 0.6.0 or later. Preserve data when upgrading; the account profile already lives outside the program folder.
+
+
+NEW IN 0.6.2
+The Folders card appears beside Documents, Images and Media and opens active folders. In the library, use Ctrl/Shift to select multiple files or folders, then Send selection to Telegram. A folder includes all files in its subfolders except trash. Overlapping selections include each file once. Empty folders send nothing; the channel receives individual files without recreating the folder structure.
+Review the complete list, account, channel and size before confirming. Uploads run sequentially, with the existing 512 MiB per-file limit. An error or interruption stops the batch; confirmed uploads leave the selection, and remaining files never resume automatically. Verify uncertain outcomes before retrying. The local history limit remains 1000 uploads.
+In Lume Drive’s Telegram window, View / play, Save copy, Share on Telegram and Copy link stay in the footer while you scroll. Select a channel file first. Viewing still uses a temporary copy deleted when the viewer closes; Save copy explicitly creates a permanent copy.
+New uploads identify audio and video from content. Recognized audio gets player attributes; valid MP4/H.264 gets video attributes. Recognized images and PDF get their correct type. Original bytes are never converted. Unknown or invalid formats remain documents. Presentation and playback depend on the Telegram client and codecs.
+Existing uploads do not change automatically. A new explicit upload is required for the new presentation; the old copy is preserved. The official Telegram client controls its own forwarding/sharing actions. Telegram may download data into its own cache; Lume Drive cannot control that cache cleanup. Playback without downloads or support for every format is not guaranteed.
+Included metadata readers: music-metadata 12.2.1 and file-type 21.3.4; licences in telegram/node_modules. No media tools need installing. Tested locally with synthetic files and mocked uploads, without a live Telegram connection.
+
+UPLOAD PROGRESS
+During upload, a bar shows the current file’s percentage and bytes sent. A second bar shows overall progress for the selected files. Preparation and confirmation with Telegram have separate states. The total reaches 100% only after all uploads are confirmed; if interrupted, check their status before retrying.

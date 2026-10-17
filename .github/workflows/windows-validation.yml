@@ -1,0 +1,45 @@
+name: Validate Windows desktop application
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-2022
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: windows
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24.14.1
+      - name: Install pinned Telegram dependencies
+        working-directory: windows/telegram
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Offline Telegram adapter tests
+        working-directory: windows/telegram
+        run: npm test
+      - name: Build Windows app and local tests
+        run: ./build.ps1
+      - name: Run offline Windows tests with synthetic data
+        run: |
+          $ErrorActionPreference='Stop'
+          foreach($test in @('tests/StoreTests.exe','tests/BackupTests.exe','tests/TelegramHostTests.exe','ProfileTests.exe','ReferenceTests.exe','BatchTests.exe')) {
+            & (Join-Path (Get-Location).Path $test)
+            if($LASTEXITCODE -ne 0){throw ('Failed: '+$test)}
+          }
+          ./OrganizationTests.exe evidence/organization
+          if($LASTEXITCODE -ne 0){throw 'Organization tests failed'}
+          ./PreviewTests.exe evidence/preview
+          if($LASTEXITCODE -ne 0){throw 'Preview tests failed'}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: windows-validation-evidence
+          path: windows/evidence
+          retention-days: 7

@@ -1,0 +1,72 @@
+Lume Drive 0.7.2 — Français
+
+0.7.1 : Le menu + Nouveau inclut Ajouter un compte Telegram et ouvre le formulaire de téléphone sans connexion automatique. Le thème sombre est le choix initial des nouveaux profils ; un choix enregistré est conservé.
+
+NOUVELLE PRÉSENTATION 0.7.0
+Navigation latérale, recherche en haut, panneaux arrondis et actions bleues. Les détails apparaissent à la sélection. Documents, Images, Multimédia et Dossiers filtrent ou ouvrent la vue. Nouveau permet d’importer et de créer des dossiers.
+La roue dentée ouvre Paramètres : comptes Telegram, sauvegarde locale, apparence, stockage et informations. La gestion ouvre les contrôles existants ; consulter cette page ne connecte pas. La sauvegarde reste locale et manuelle. Clair, Sombre et Système sont mémorisés dans le profil Windows ; Système suit Windows. Le stockage compte la bibliothèque locale et distingue copies et références, sans estimer le total cloud.
+Les dix langues, l’anglais initial, le crédit et le lien restent disponibles. L’application reste portable. Préservez le dossier data lors d’une mise à jour ; comptes et thème restent dans le profil Windows.
+
+Créé par Antonio Fradique
+Plus de produits sur https://AntonioFradique.net
+
+PREMIERS PAS
+1. Extrayez le dossier complet du ZIP dans un emplacement où vous pouvez enregistrer des fichiers.
+2. Ouvrez LumeDrive.exe. Gardez les dossiers telegram et runtime à côté de l’exécutable.
+3. Ouvrez Telegram dans l’application, saisissez votre numéro avec l’indicatif international, puis «Continuer avec le téléphone». Saisissez le code reçu et le mot de passe 2FA si demandé.
+4. Sans destination enregistrée, l’application recherche ou crée un canal privé Lume Drive après connexion. Vous pouvez choisir un autre canal privé.
+5. Cliquez sur «Actualiser / vérifier les envois» pour afficher les fichiers et sur «Plus anciens» pour parcourir l’historique. L’actualisation est manuelle. Pour télécharger une copie, utilisez «Enregistrer la sélection dans la bibliothèque…».
+
+Il n’est pas nécessaire de configurer API ID/API hash, d’exécuter ConfigureTelegram.exe ou d’installer Node.js. L’identification de l’application et le moteur d’exécution sont inclus. Les demandes d’authentification par e-mail ne sont pas encore prises en charge.
+
+COMPTES ET DONNÉES
+Vous pouvez enregistrer et renommer plusieurs comptes. Un seul compte est connecté à la fois. Après réouverture, sélectionnez le compte puis «Connecter le compte sélectionné». La déconnexion conserve la session enregistrée; retirer le compte de cet ordinateur supprime uniquement sa session locale. Aucune de ces actions ne supprime les fichiers Telegram. Pour révoquer l’autorisation sur le serveur, utilisez Paramètres > Appareils dans Telegram.
+
+Partagez uniquement le ZIP original. L’application reste portable, sans installateur. Comptes, noms et canal choisi sont protégés pour votre utilisateur Windows dans %LOCALAPPDATA%\LumeDrive\profile, hors du dossier du programme. Remplacer ce dernier ne supprime plus les sessions enregistrées ; choisissez un compte et connectez-le. Ces sessions ne sont pas transférables à un autre utilisateur ou ordinateur. Si Telegram révoque une session, une nouvelle authentification est nécessaire.
+Pour la première mise à jour, fermez l’ancienne version. Dans la nouvelle, ouvrez Telegram > Récupérer les comptes d’une version précédente… puis choisissez l’ancien dossier ou son dossier data. Les comptes existants sont préservés. Si data se trouve déjà près du nouvel exécutable et qu’aucun profil permanent n’existe, la récupération est automatique. Faites-le avant de supprimer l’ancien dossier ; si les sessions ont déjà été supprimées, reconnectez-vous une fois.
+La bibliothèque locale reste dans data et n’est pas chiffrée. Conservez ce dossier ou créez une sauvegarde avant de supprimer une ancienne version. La sauvegarde du menu comprend uniquement la bibliothèque, sans comptes ni paramètres. Ne partagez jamais un dossier utilisé ou le profil permanent. Retirer un compte affecte le profil de cet utilisateur dans toutes les nouvelles versions, sans supprimer les fichiers Telegram.
+
+LIMITES ET PRÉREQUIS
+Windows 10/11 x64 avec .NET Framework 4.8; aucun droit administrateur requis. Exécutable sans signature numérique. Validation hors ligne sur cet ordinateur; connexion réelle, transferts réels et autres ordinateurs non validés pour cette livraison.
+
+Limite: 512 MiB par fichier, y compris avec Premium; un transfert à la fois. Seuls les documents avec les métadonnées Lume Drive de cette version apparaissent. Le même canal permet de les retrouver, sans recréer les dossiers locaux ni télécharger automatiquement. Changer de canal ne déplace ni ne supprime rien. Aucune migration automatique des Messages enregistrés. Un envoi interrompu peut rester incertain: vérifiez avant de réessayer et ne modifiez pas l’historique pour forcer un renvoi. Les autres membres du canal peuvent voir les fichiers; l’application n’ajoute pas de chiffrement au cloud.
+
+L’identification API intégrée peut être extraite de l’exécutable; ce n’est pas une session et elle ne donne pas à elle seule accès au compte personnel de la personne ayant enregistré l’application.
+
+Dix langues: PT, EN, ES, FR, HI, AR, ZH simplifié, BN, RU et ID. Traductions non relues par des locuteurs natifs. Node.js 24.14.1 et licence dans runtime/LICENSE; teleproto 1.230.1 et licences des dépendances dans telegram/node_modules. Le TeleDrive original n’est pas inclus.
+
+SAUVEGARDE LOCALE
+Créez une copie quand vous le souhaitez et choisissez où l’enregistrer. Aucune sauvegarde automatique.
+
+Inclut les fichiers locaux, dossiers, favoris, archives et corbeille. Exclut les sessions Telegram et les fichiers présents uniquement dans le canal. Le ZIP n’est pas chiffré.
+
+Restaurer dans un nouveau dossier ? Les fichiers actuels et les comptes Telegram seront conservés.
+
+L’anglais est la langue initiale des nouvelles installations ; la langue enregistrée est conservée. La sauvegarde est manuelle : choisissez Sauvegarde, puis créer ou restaurer, et le fichier et son emplacement. Limite : 100 GiB de contenu et 10000 éléments au total dans la bibliothèque restaurée. La restauration nécessite l’espace pour deux copies du contenu. Téléchargez d’abord les fichiers Telegram dans la bibliothèque pour les inclure. Si la création du canal échoue ou reste incertaine, sélectionnez un canal privé existant ; la création n’est pas répétée automatiquement.
+
+La création du canal n’a pas pu être confirmée. Utilisez Préparer le canal Lume Drive ou choisissez un canal existant.
+
+AFFICHER, ENREGISTRER ET PARTAGER
+Sélectionnez un fichier dans la liste du canal puis Afficher / lire. Une copie temporaire complète est d’abord téléchargée et vérifiée ; il ne s’agit ni de streaming ni d’un import dans la bibliothèque. Elle est supprimée à la fermeture du lecteur ou à la fin de la lecture. Après une interruption, le nettoyage reprend au prochain démarrage. Un fichier verrouillé déclenche un avertissement et une nouvelle tentative de nettoyage.
+Enregistrer une copie permet de choisir un emplacement permanent. Cette copie et les fichiers enregistrés dans la bibliothèque sont conservés à la fermeture. Les fichiers existants ne sont pas remplacés : choisissez un autre nom.
+Images jusqu’à 20 MiB, PDF jusqu’à 32 MiB, texte brut (200000 premiers caractères) et audio/vidéo pris en charge par les codecs de ce Windows. La limite générale reste de 512 MiB par fichier. Les autres formats peuvent être enregistrés mais pas ouverts dans l’application. HTML et code sont affichés comme texte sans être exécutés.
+Partager sur Telegram affiche jusqu’à 200 conversations et demande de confirmer le destinataire. Telegram envoie une copie sans téléchargement local. Les autorisations du canal et du destinataire peuvent empêcher le partage. Si le résultat est incertain, vérifiez la conversation avant de réessayer ; aucun renvoi automatique. Copier le lien crée un lien vers le message, accessible uniquement aux personnes ayant accès au canal privé.
+
+
+RÉFÉRENCES ET ORGANISATION
+Importer ou glisser des fichiers depuis l’Explorateur conserve désormais des références aux originaux, sans duplication dans blobs. L’importation propose une option de copie locale. Pour une ancienne copie, choisissez Utiliser le fichier original : la copie de la bibliothèque est supprimée uniquement après vérification du contenu identique. Ne supprimez pas blobs manuellement.
+Déplacer ou supprimer l’original hors de l’application, ou débrancher son disque, peut rendre la référence indisponible. Sélectionnez le fichier pour voir l’avertissement, actualisé périodiquement lorsque la fenêtre est active, et retrouver une copie identique. Les copies envoyées avec succès à Telegram restent dans le canal. Vérifiez avec Actualiser / vérifier les envois ; l’avertissement ne confirme aucun envoi.
+Glissez les éléments sur un dossier pour les organiser. Dossiers affiche les dossiers actifs. Le clic droit propose les actions du panneau de détails. Supprimer définitivement dans la corbeille demande confirmation et retire les éléments et copies appartenant à la bibliothèque, sans supprimer les originaux externes, sauvegardes ou fichiers Telegram. Les dossiers organisent uniquement la bibliothèque locale.
+Une sauvegarde manuelle inclut le contenu des références disponibles et restaure des copies indépendantes. Un original manquant empêche la sauvegarde sans laisser d’archive incomplète. L’envoi Telegram nécessite une copie temporaire vérifiée, supprimée après l’envoi ; la consultation distante utilise aussi un stockage temporaire. Les références exigent la version 0.6.0 ou ultérieure. Conservez data lors des mises à jour ; le profil des comptes reste hors du dossier du programme.
+
+
+NOUVEAUTÉS 0.6.2
+La carte Dossiers rejoint Documents, Images et Multimédia et ouvre les dossiers actifs. Utilisez Ctrl/Maj pour sélectionner plusieurs fichiers ou dossiers, puis envoyer la sélection à Telegram. Tous les fichiers des sous-dossiers sont inclus, sauf la corbeille, sans doublons dus aux sélections superposées. Les dossiers vides n’envoient rien ; le canal reçoit des fichiers individuels sans recréer les dossiers.
+Vérifiez la liste complète, le compte, le canal et la taille avant confirmation. Les envois sont séquentiels, limités à 512 MiB par fichier. Une erreur ou interruption arrête le lot ; les envois confirmés quittent la sélection et les autres ne reprennent pas automatiquement. Vérifiez les résultats incertains avant de réessayer. L’historique reste limité à 1000 envois.
+Dans la fenêtre Telegram de Lume Drive, Afficher / lire, Enregistrer une copie, Partager et Copier le lien restent en bas pendant le défilement. Sélectionnez un fichier du canal. La lecture utilise une copie temporaire supprimée à la fermeture ; enregistrer une copie crée explicitement un fichier permanent.
+Les nouveaux envois reconnaissent le contenu audio et vidéo, ajoutent des attributs de lecture à l’audio et aux MP4/H.264 valides, et identifient les images reconnues et PDF sans convertir les octets. Les formats inconnus ou invalides restent des documents ; la lecture dépend du client et des codecs.
+Les anciens envois ne changent pas : un nouvel envoi explicite est nécessaire et l’ancienne copie reste conservée. Telegram gère ses actions de partage et son cache, qui peut télécharger des données et dont Lume Drive ne contrôle pas le nettoyage. La lecture sans téléchargement ou de tout format n’est pas garantie.
+Inclut music-metadata 12.2.1 et file-type 21.3.4, licences dans telegram/node_modules. Aucun outil multimédia à installer. Tests locaux avec fichiers artificiels et envois simulés, sans connexion réelle à Telegram.
+
+PROGRESSION DE L’ENVOI
+Une barre affiche le pourcentage et les octets envoyés du fichier actuel. Une seconde affiche la progression globale des fichiers sélectionnés. La préparation et la confirmation avec Telegram ont des états distincts. Le total atteint 100 % après confirmation de tous les envois ; en cas d’interruption, vérifiez leur état avant de réessayer.

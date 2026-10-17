@@ -1,0 +1,76 @@
+name: Validate Universal desktop Mac app
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+defaults:
+  run:
+    working-directory: macos
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24.14.1
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: node node_modules/electron/install.js
+      - run: npm test
+      - name: Configure publisher application identity only
+        env:
+          LUME_APPLICATION_REGISTRATION: ${{ secrets.LUME_APPLICATION_REGISTRATION }}
+        run: node ci-registration.cjs
+      - run: node build-mac.cjs
+      - run: node build-universal.cjs
+      - name: Native Apple Silicon verification
+        run: node ci-smoke.cjs arm64
+      - uses: actions/upload-artifact@v4
+        with:
+          name: LumeDrive-Universal-validation
+          path: macos/release/LumeDrive-Mac-Universal-validation.zip
+          if-no-files-found: error
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mac-arm64-evidence
+          path: |
+            macos/evidence/universal-build.json
+            macos/evidence/native-smoke/smoke.json
+            macos/evidence/native-smoke/failure.txt
+            macos/evidence/native-smoke/main.png
+          retention-days: 7
+  intel:
+    needs: build
+    runs-on: macos-15-intel
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24.14.1
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm test
+      - uses: actions/download-artifact@v4
+        with:
+          name: LumeDrive-Universal-validation
+          path: macos/release
+      - name: Extract Universal bundle preserving executable bits
+        run: ditto -x -k release/LumeDrive-Mac-Universal-validation.zip release
+      - name: Native Intel verification of the same Universal app
+        run: node ci-smoke.cjs x64
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mac-intel-evidence
+          path: |
+            macos/evidence/native-smoke/smoke.json
+            macos/evidence/native-smoke/failure.txt
+            macos/evidence/native-smoke/main.png
+          retention-days: 7

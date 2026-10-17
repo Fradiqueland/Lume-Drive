@@ -1,0 +1,72 @@
+Lume Drive 0.7.2 — Bahasa Indonesia
+
+0.7.1: Menu + Baru menyertakan Tambah akun Telegram dan langsung membuka formulir telepon tanpa koneksi otomatis. Tema gelap menjadi bawaan untuk profil baru; pilihan tema yang sudah tersimpan tetap dipertahankan.
+
+TAMPILAN BARU 0.7.0
+Navigasi samping, pencarian atas, panel membulat dan tombol biru. Detail muncul saat file dipilih. Kartu kategori membuka atau memfilter tampilan. Baru menyediakan impor dan pembuatan folder.
+Roda gigi membuka Pengaturan: akun Telegram, cadangan lokal, tampilan, penyimpanan dan tentang. Kelola akun membuka kontrol masuk dan kanal yang sudah ada; melihat pengaturan tidak menghubungkan Telegram. Cadangan tetap lokal dan manual. Tema Terang, Gelap dan Sistem tersimpan di profil Windows; Sistem mengikuti Windows. Penyimpanan menghitung pustaka lokal dan membedakan salinan dari referensi, tanpa memperkirakan total cloud.
+Sepuluh bahasa, bahasa Inggris awal, kredit penulis dan tautan tetap ada. Aplikasi tetap portabel. Simpan folder data lama saat memperbarui; akun dan tema tetap di profil Windows.
+
+Dibuat oleh Antonio Fradique
+Produk lainnya di https://AntonioFradique.net
+
+MULAI
+1. Ekstrak seluruh folder ZIP ke lokasi tempat Anda dapat menyimpan berkas.
+2. Buka LumeDrive.exe. Simpan folder telegram dan runtime di samping berkas aplikasi.
+3. Buka Telegram di dalam aplikasi, masukkan nomor dengan kode negara, lalu pilih “Lanjutkan dengan telepon”. Masukkan kode yang diterima dan kata sandi 2FA jika diminta.
+4. Jika tujuan belum disimpan, aplikasi mencari atau membuat kanal privat Lume Drive setelah masuk. Anda dapat memilih kanal privat lainnya.
+5. Klik “Segarkan / periksa unggahan” untuk melihat berkas dan “Lebih lama” untuk menelusuri riwayat. Penyegaran dilakukan secara manual. Untuk mengunduh salinan, pilih “Simpan pilihan ke pustaka…”.
+
+Tidak perlu mengatur API ID/API hash, menjalankan ConfigureTelegram.exe, atau memasang Node.js. Identitas aplikasi dan runtime sudah disertakan. Permintaan autentikasi melalui email belum didukung.
+
+AKUN DAN DATA
+Anda dapat menyimpan beberapa akun dan mengganti namanya. Hanya satu akun terhubung pada satu waktu. Setelah membuka kembali aplikasi, pilih akun lalu klik “Hubungkan akun pilihan”. Memutus koneksi mempertahankan sesi tersimpan; menghapus akun dari komputer hanya menghapus sesi lokalnya. Kedua tindakan tersebut tidak menghapus berkas Telegram. Untuk mencabut otorisasi di server, gunakan Pengaturan > Perangkat di Telegram.
+
+Bagikan hanya ZIP asli. Aplikasi tetap portabel, tanpa penginstal. Akun, nama, dan kanal yang dipilih dilindungi untuk pengguna Windows Anda di %LOCALAPPDATA%\LumeDrive\profile, di luar folder program. Mengganti folder program tidak lagi menghapus sesi tersimpan; pilih akun lalu hubungkan. Sesi terlindungi tidak dapat dipindah ke pengguna atau komputer lain. Jika Telegram mencabut sesi, Anda harus masuk kembali.
+Pada pembaruan pertama, tutup versi lama. Dalam versi baru, buka Telegram > Pulihkan akun dari versi sebelumnya… lalu pilih folder lama atau folder data di dalamnya. Akun yang ada dipertahankan. Jika data sudah berada di samping program baru dan belum ada profil permanen, pemulihan dilakukan otomatis. Lakukan sebelum menghapus folder lama; jika sesi sudah dihapus, masuk kembali sekali.
+Pustaka lokal tetap di data dan tidak dienkripsi. Simpan folder ini atau buat cadangan sebelum menghapus versi lama. Cadangan dari menu hanya memuat pustaka, tanpa akun atau pengaturan. Jangan bagikan folder yang sudah digunakan atau profil permanen. Menghapus akun berlaku pada profil pengguna ini di semua versi baru, tanpa menghapus file Telegram.
+
+BATAS DAN PERSYARATAN
+Windows 10/11 x64 dengan .NET Framework 4.8; tidak memerlukan administrator. Berkas aplikasi tidak ditandatangani secara digital. Divalidasi secara offline di komputer ini; login nyata, transfer nyata, dan komputer lain belum divalidasi untuk rilis ini.
+
+Batas 512 MiB per berkas, termasuk Premium; satu transfer pada satu waktu. Hanya dokumen dengan metadata Lume Drive versi ini yang ditampilkan. Memilih kanal yang sama memungkinkan berkas didaftarkan kembali, tetapi tidak membangun ulang folder lokal atau mengunduh otomatis. Mengganti kanal tidak memindahkan atau menghapus isi. Tidak ada migrasi otomatis dari Pesan Tersimpan. Hasil unggahan yang terputus mungkin tidak pasti: periksa sebelum mengulangi dan jangan mengubah riwayat untuk memaksa pengiriman ulang. Anggota kanal lain dapat melihat berkas; aplikasi tidak menambahkan enkripsi cloud.
+
+Identitas API yang disertakan dapat diekstrak dari berkas aplikasi; identitas ini bukan sesi dan tidak dengan sendirinya memberi akses ke akun pribadi pendaftar aplikasi.
+
+Sepuluh bahasa: PT, EN, ES, FR, HI, AR, ZH sederhana, BN, RU, dan ID. Terjemahan belum ditinjau penutur asli. Node.js 24.14.1 dan lisensinya ada di runtime/LICENSE; teleproto 1.230.1 serta lisensi dependensinya ada di telegram/node_modules. TeleDrive asli tidak disertakan.
+
+CADANGAN LOKAL
+Buat salinan saat Anda inginkan dan pilih tempat menyimpannya. Tidak ada pencadangan otomatis.
+
+Mencakup berkas pustaka lokal, folder, favorit, arsip, dan sampah. Tidak mencakup sesi Telegram atau berkas yang hanya ada di kanal. ZIP tidak dienkripsi.
+
+Pulihkan ke folder baru? Berkas saat ini dan akun Telegram akan dipertahankan.
+
+Bahasa Inggris menjadi bawaan instalasi baru; pilihan bahasa tersimpan dipertahankan. Cadangan dibuat manual: pilih Cadangan di menu, lalu buat atau pulihkan, dan pilih berkas serta lokasinya. Batas: 100 GiB konten dan total 10000 item di pustaka hasil pemulihan. Pemulihan memerlukan ruang untuk dua salinan konten. Unduh berkas Telegram ke pustaka terlebih dahulu untuk menyertakannya. Jika pembuatan kanal gagal atau hasil sebelumnya tidak pasti, pilih kanal privat yang ada; aplikasi tidak mengulangi pembuatan secara otomatis.
+
+Pembuatan kanal belum dapat dikonfirmasi. Gunakan Siapkan kanal Lume Drive atau pilih kanal yang ada.
+
+LIHAT, SIMPAN, DAN BAGIKAN
+Pilih file dalam daftar kanal lalu Lihat / putar. Salinan sementara lengkap diunduh dan diverifikasi terlebih dahulu; ini bukan streaming atau impor ke pustaka. Salinan dihapus saat penampil ditutup atau pemutaran selesai. Jika aplikasi terhenti, pembersihan diulang pada peluncuran berikutnya. Jika file terkunci, muncul peringatan dan pembersihan akan dicoba lagi.
+Simpan salinan memungkinkan Anda memilih lokasi permanen. Salinan itu dan file yang disimpan di pustaka tetap ada setelah ditutup. File yang sudah ada tidak ditimpa: pilih nama lain.
+Mendukung gambar hingga 20 MiB, PDF hingga 32 MiB, teks biasa (200000 karakter pertama), dan audio/video yang didukung codec Windows ini. Batas umum tetap 512 MiB per file. Format lain dapat disimpan tetapi tidak dapat dibuka di dalam aplikasi. HTML dan kode ditampilkan sebagai teks tanpa dijalankan.
+Bagikan di Telegram menampilkan hingga 200 percakapan dan meminta konfirmasi penerima. Telegram mengirim salinan tanpa unduhan lokal. Izin kanal dan penerima dapat mencegah pembagian. Jika hasilnya tidak pasti, periksa percakapan sebelum mencoba lagi; aplikasi tidak mengirim ulang secara otomatis. Salin tautan membuat tautan pesan yang hanya berfungsi bagi orang yang memiliki akses ke kanal privat.
+
+
+REFERENSI DAN PENGATURAN
+Mengimpor atau menyeret file dari Explorer kini menyimpan referensi ke file asli secara bawaan, tanpa menggandakan isi di blobs. Opsi salinan lokal tersedia saat impor. Untuk salinan lama, pilih Gunakan file asli: salinan pustaka dihapus hanya setelah isinya terbukti identik. Jangan hapus blobs secara manual.
+Memindahkan atau menghapus file asli di luar aplikasi, atau melepas drive, dapat membuat referensi tidak tersedia. Pilih file untuk melihat peringatan di detail; peringatan diperbarui berkala saat jendela aktif. Anda dapat memilih salinan identik untuk menghubungkan ulang. Salinan yang berhasil dikirim ke Telegram tetap ada di kanal; periksa melalui Segarkan / verifikasi unggahan. Peringatan tidak memastikan bahwa unggahan pernah terjadi.
+Seret item pustaka ke folder untuk mengaturnya. Menu Folder menampilkan folder aktif. Klik kanan menyediakan tindakan yang sama dengan detail. Hapus permanen di sampah meminta konfirmasi dan menghapus item serta salinan milik pustaka, tetapi mempertahankan file asli eksternal, backup dan file Telegram. Pengaturan folder hanya berlaku pada pustaka lokal.
+Backup manual menyertakan isi referensi yang tersedia dan memulihkan salinan mandiri. Jika file asli hilang, backup gagal tanpa meninggalkan arsip tidak lengkap. Pengiriman ke Telegram membutuhkan ruang untuk salinan sementara terverifikasi yang dihapus setelah pengiriman; tampilan jarak jauh juga menggunakan ruang sementara. Referensi memerlukan versi 0.6.0 atau lebih baru. Simpan data saat memperbarui; profil akun sudah berada di luar folder program.
+
+
+BARU DI 0.6.2
+Kartu Folder di samping Documents, Images dan Media membuka folder aktif. Gunakan Ctrl/Shift di pustaka untuk memilih beberapa file atau folder dan kirim pilihan ke Telegram. Semua file subfolder disertakan kecuali sampah; pilihan bertumpuk tidak menggandakan file. Folder kosong tidak mengirim apa pun. Kanal menerima file terpisah tanpa membuat ulang struktur folder.
+Tinjau daftar lengkap, akun, kanal dan ukuran sebelum konfirmasi. Pengiriman berurutan, maksimal 512 MiB per file. Kesalahan atau interupsi menghentikan batch; file terkonfirmasi dilepas dari pilihan dan sisanya tidak dilanjutkan otomatis. Verifikasi hasil yang tidak pasti sebelum mencoba lagi. Batas riwayat tetap 1000 pengiriman.
+Pada jendela Telegram Lume Drive, Lihat / putar, Simpan salinan, Bagikan dan Salin tautan tetap di bagian bawah saat menggulir. Pilih file kanal dahulu. Tampilan memakai salinan sementara yang dihapus saat penampil ditutup; menyimpan salinan membuat file permanen secara eksplisit.
+Unggahan baru mengenali isi audio dan video, memberi atribut pemutar pada audio dan MP4/H.264 yang valid, serta tipe yang benar untuk gambar dikenali dan PDF. Byte asli tidak diubah. Format tidak dikenal atau tidak valid tetap berupa dokumen; pemutaran bergantung pada klien Telegram dan codec.
+Unggahan lama tidak berubah otomatis; tampilan baru memerlukan unggahan baru secara eksplisit dan salinan lama dipertahankan. Telegram mengatur tindakan berbagi dan cache sendiri, yang dapat mengunduh data dan tidak dapat dibersihkan Lume Drive. Pemutaran tanpa unduhan atau dukungan semua format tidak dijamin.
+Menyertakan music-metadata 12.2.1 dan file-type 21.3.4; lisensi di telegram/node_modules. Tidak perlu memasang alat media. Pengujian lokal dengan file sintetis dan pengiriman tiruan, tanpa koneksi Telegram nyata.
+
+PROGRES UNGGAHAN
+Saat mengunggah, satu bilah menunjukkan persentase dan byte terkirim untuk file saat ini. Bilah kedua menunjukkan progres keseluruhan file yang dipilih. Persiapan dan konfirmasi Telegram memiliki status tersendiri. Total mencapai 100% hanya setelah semua unggahan dikonfirmasi. Jika terhenti, periksa status sebelum mencoba lagi.
