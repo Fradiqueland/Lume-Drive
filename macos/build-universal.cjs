@@ -18,7 +18,10 @@ async function main(){
  }
  for(const arch of ['arm64','x64'])await fs.unlink(path.join(moduleDir(arch),'.package-lock.json')).catch(e=>{if(e.code!=='ENOENT')throw e;});
  const {makeUniversalApp}=await import('@electron/universal');
- await makeUniversalApp({x64AppPath:slice('x64'),arm64AppPath:slice('arm64'),outAppPath:output,x64ArchFiles:'**/node_modules/@cifrante/**/cifrante.node'});
+ // Packages may include a complete prebuild matrix in both app bundles. Keep
+ // these architecture-specific resources unchanged; the merger verifies their
+ // identical bytes before skipping lipo. Distinct Electron binaries still merge.
+ await makeUniversalApp({x64AppPath:slice('x64'),arm64AppPath:slice('arm64'),outAppPath:output,x64ArchFiles:'**/node_modules/{@cifrante/darwin-*/cifrante.node,*/prebuilds/**}'});
  const {sign}=await import('@electron/osx-sign');
  await sign({app:output,platform:'darwin',identity:'-',identityValidation:false,preAutoEntitlements:false,optionsForFile:()=>({hardenedRuntime:false})});
  await exec('/usr/bin/codesign',['--verify','--deep','--strict',output]);
