@@ -30,8 +30,10 @@ jobs:
         run: node ci-smoke.cjs arm64
       - uses: actions/upload-artifact@v4
         with:
-          name: LumeDrive-Universal-validation
-          path: macos/release/LumeDrive-Mac-Universal-validation.zip
+          name: LumeDrive-Mac-Universal
+          path: |
+            macos/release/LumeDrive-*-Mac-Universal.zip
+            macos/release/LumeDrive-*-Mac-Universal.zip.sha256
           if-no-files-found: error
           retention-days: 7
       - uses: actions/upload-artifact@v4
@@ -61,10 +63,10 @@ jobs:
       - run: npm test
       - uses: actions/download-artifact@v4
         with:
-          name: LumeDrive-Universal-validation
+          name: LumeDrive-Mac-Universal
           path: macos/release
       - name: Extract Universal bundle preserving executable bits
-        run: ditto -x -k release/LumeDrive-Mac-Universal-validation.zip release
+        run: ditto -x -k release/LumeDrive-*-Mac-Universal.zip release
       - name: Native Intel verification of the same Universal app
         run: node ci-smoke.cjs x64
       - uses: actions/upload-artifact@v4

@@ -1,21 +1,15 @@
-Lume Drive Universal — desktop macOS, not iOS
+Lume Drive Universal - desktop macOS
 
-One .app will contain Intel x86_64 and Apple Silicon arm64 executables. The minimum remains macOS 13. Older macOS versions, 32-bit Intel, PowerPC, iPhone and iPad are not supported.
+The distribution contains Intel x86_64 and Apple Silicon arm64 in one application. Minimum macOS: 13. This does not target iPhone, iPad, PowerPC or 32-bit Intel.
 
-Prepared locally, NOT YET EXECUTED ON macOS:
-- build-universal.cjs merges two native builds using Electron Universal and verifies both executable architectures.
-- .github/workflows/mac-universal-validation.yml runs manually on GitHub-hosted Apple Silicon and Intel macOS machines. The same resulting Universal archive is exercised on both. There is no schedule, release publication or Telegram account operation.
-- Tests now include their own media fixtures and canonicalize temporary paths for macOS. All 45 tests still pass locally on Windows.
+The source lives under macos/ in the combined Windows/Mac repository. The manual GitHub workflow .github/workflows/mac-universal-validation.yml builds on Apple Silicon and tests the exact same archive on Intel. It does not publish Releases automatically or connect a Telegram account.
 
-The Mac source must be placed at the root of an authorized GitHub repository. Set the publisher application registration in the LUME_APPLICATION_REGISTRATION repository secret. Never upload personal sessions, library data, app-registration.json, node_modules, evidence, staging or release directories to source control. Free binary distribution does not imply permission to publish source code: choose repository visibility before uploading anything.
+Build and evidence locations, commands and verification scope are documented in BUILD-MAC.txt. User instructions in ten languages are in README-MAC.txt.
+Output names are owned by build-paths.cjs. An ad-hoc signature verifies integrity; it is not Developer ID or notarization.
 
-GitHub standard macOS runners support both architectures. Standard runner use is free on public repositories; private use depends on account allowances. No remote build, paid service or publication was started here.
+Completed native validation covers the UI and synthetic encrypted vault restart/relocation. Real Telegram account operations, interactive OS dialogs and every codec/model still require appropriately authorized user testing.
 
-The prepared workflow uses an ad-hoc signature for native testing. It is not a verified publisher signature and does not replace Developer ID or Apple notarization. It does not disable Gatekeeper or change a user's Keychain. The package remains beta until actual results exist. No Universal executable was generated on this Windows host.
-
-Still required for the final release: native results on both architectures, Keychain persistence across restarts/upgrades, authorized real Telegram tests, playback/dialog/drag-and-drop checks, and resolution of documented feature limits. Existing beta ZIPs are unchanged.
-
-Sources:
+References:
 https://github.com/electron/universal
 https://docs.github.com/en/actions/reference/runners/github-hosted-runners
-https://developer.apple.com/developer-id/
+https://support.apple.com/en-us/102445

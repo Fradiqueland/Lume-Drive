@@ -2,12 +2,14 @@
 // Native macOS preparation. An ad-hoc signature is for testing, not Developer ID.
 const fs=require('node:fs/promises'),path=require('node:path');
 const {promisify}=require('node:util'),exec=promisify(require('node:child_process').execFile);
+const layout=require('./build-paths.cjs');
 async function main(){
  if(process.platform!=='darwin')throw new Error('A macOS computer or macOS CI runner is required. No files were changed.');
- const root=path.join(__dirname,'release');
+ const root=layout.release;
  const slice=arch=>path.join(root,'Lume Drive-darwin-'+arch,'Lume Drive.app');
- const output=path.join(root,'Lume Drive-universal.app');
+ const output=layout.bundle;
  try{await fs.lstat(output);throw new Error('Universal output already exists; preserve it and use a fresh build directory.');}catch(e){if(e.code!=='ENOENT')throw e;}
+ await fs.mkdir(layout.distribution);
  const moduleDir=arch=>path.join(slice(arch),'Contents','Resources','app','node_modules');
  for(const arch of ['arm64','x64'])await fs.access(path.join(moduleDir(arch),'@cifrante','darwin-'+arch,'cifrante.node'));
  // Both slices must contain the same package paths. Cifrante selects the native
@@ -29,10 +31,13 @@ async function main(){
  const {stdout}=await exec('/usr/bin/lipo',[binary,'-archs']);
  if(!stdout.includes('arm64')||!stdout.includes('x86_64'))throw new Error('Missing Universal architecture');
  await fs.mkdir(path.join(__dirname,'evidence'),{recursive:true});
- await fs.writeFile(path.join(__dirname,'evidence','universal-build.json'),JSON.stringify({architectures:stdout.trim(),platform:process.platform,minimumMacOS:'13.0',signature:'ad-hoc for native testing only',publisherSigned:false,notarized:false,liveTelegramTested:false},null,2));
- const zip=path.join(root,'LumeDrive-Mac-Universal-validation.zip');
+ await fs.writeFile(path.join(__dirname,'evidence','universal-build.json'),JSON.stringify({version:layout.version,architectures:stdout.trim(),platform:process.platform,minimumMacOS:'13.0',signature:'ad-hoc integrity signature; no Developer ID',publisherSigned:false,notarized:false,liveTelegramTested:false},null,2));
+ await fs.copyFile(path.join(__dirname,'README-MAC.txt'),path.join(layout.distribution,'README-MAC.txt'));
+ const zip=layout.archive;
  try{await fs.lstat(zip);throw new Error('Archive already exists');}catch(e){if(e.code!=='ENOENT')throw e;}
- await exec('/usr/bin/ditto',['-c','-k','--sequesterRsrc','--keepParent',output,zip]);
- console.log('Universal native validation bundle created. Final release verification remains required.');
+ await exec('/usr/bin/ditto',['-c','-k','--sequesterRsrc','--keepParent',layout.distribution,zip]);
+ const {stdout:checksum}=await exec('/usr/bin/shasum',['-a','256',zip]);
+ await fs.writeFile(zip+'.sha256',checksum.trim().split(/\s+/)[0]+'  '+path.basename(zip)+'\n');
+ console.log('Universal distribution created. Native verification must pass before distributing.');
 }
 main().catch(e=>{console.error(e.message);process.exitCode=1;});

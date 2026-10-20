@@ -148,7 +148,7 @@ test('disconnect preserves remote messages and local source without logout or de
 });
 
 test('offline status and real constructors/client load without connecting', async t => {
-  const { adapter } = await fixture(t); assert.deepEqual(await adapter.handle({ op: 'status' }), { state: 'disconnected', version: '0.8.0-beta.1' });
+  const { adapter } = await fixture(t); assert.deepEqual(await adapter.handle({ op: 'status' }), { state: 'disconnected', version: '0.8.0' });
   const client = factory('', 1234, 'a'.repeat(32)); assert.equal(client._requestRetries, 2); await client.disconnect();
   const request = new Api.messages.SendMedia({ peer: new Api.InputPeerSelf(), message: 'x', randomId: randomId(uploadId), media: new Api.InputMediaUploadedDocument({ file: new Api.InputFile({ id: bigInt(1), parts: 1, name: 'x', md5Checksum: '' }), mimeType: 'application/octet-stream', attributes: [new Api.DocumentAttributeFilename({ fileName: 'x' })] }) });
   assert.ok(request.getBytes().length > 10);

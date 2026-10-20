@@ -11,6 +11,7 @@ const bigInt = require('big-integer');
 const { inspectMedia } = require('./media.cjs');
 const { getAppropriatedPartSize } = require('teleproto/Utils');
 const MAX_SIZE = 512 * 1024 * 1024;
+const APP_VERSION = require('../package.json').version;
 const PREFIX = 'LUME_DRIVE_V1\n';
 const HEX32 = /^[a-f0-9]{32}$/;
 const HEX64 = /^[a-f0-9]{64}$/;
@@ -45,7 +46,7 @@ function factory(session, apiId, apiHash) {
   return new TelegramClient(new StringSession(session), apiId, apiHash, {
     baseLogger: new Logger('none'), requestRetries: 2, connectionRetries: 1, reconnectRetries: 0,
     autoReconnect: false, floodSleepThreshold: 0, downloadRetries: 1, maxConcurrentDownloads: 1,
-    deviceModel: 'Lume Drive Desktop', appVersion: '0.8.0-beta.1',
+    deviceModel: 'Lume Drive Desktop', appVersion: APP_VERSION,
     downloadPool: { requestRetries: 0, requestDeadlineMs: 60000, download: { partSize: 524288, sessions: 1, inFlight: 2, maxSessions: 1, maxWindow: 2 }, upload: { partSize: 524288, sessions: 1, inFlight: 1, maxSessions: 1, maxWindow: 1 } }
   });
 }
@@ -145,7 +146,7 @@ class Adapter {
   async handle(r, onProgress) {
     requireThat(r && typeof r === 'object' && !Array.isArray(r) && typeof r.op === 'string');
     switch (r.op) {
-      case 'status': return { state: this.state, version: '0.8.0-beta.1' };
+      case 'status': return { state: this.state, version: APP_VERSION };
       case 'disconnect': case 'exit': return this.disconnect();
       case 'auth-begin': {
         credentials(r); requireThat(typeof r.phone === 'string' && /^\+[1-9]\d{5,14}$/.test(r.phone));
