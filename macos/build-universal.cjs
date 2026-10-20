@@ -33,6 +33,11 @@ async function main(){
  await fs.mkdir(path.join(__dirname,'evidence'),{recursive:true});
  await fs.writeFile(path.join(__dirname,'evidence','universal-build.json'),JSON.stringify({version:layout.version,architectures:stdout.trim(),platform:process.platform,minimumMacOS:'13.0',signature:'ad-hoc integrity signature; no Developer ID',publisherSigned:false,notarized:false,liveTelegramTested:false},null,2));
  await fs.copyFile(path.join(__dirname,'README-MAC.txt'),path.join(layout.distribution,'README-MAC.txt'));
+ // Electron Packager leaves runtime licenses beside its thin app outputs.
+ // Retain the publisher's exact runtime notices in the Universal distribution.
+ const electronDist=path.join(path.dirname(require.resolve('electron/package.json')),'dist');
+ await fs.copyFile(path.join(electronDist,'LICENSE'),path.join(layout.distribution,'LICENSE-Electron.txt'));
+ await fs.copyFile(path.join(electronDist,'LICENSES.chromium.html'),path.join(layout.distribution,'LICENSES.chromium.html'));
  const zip=layout.archive;
  try{await fs.lstat(zip);throw new Error('Archive already exists');}catch(e){if(e.code!=='ENOENT')throw e;}
  await exec('/usr/bin/ditto',['-c','-k','--sequesterRsrc','--keepParent',layout.distribution,zip]);

@@ -16,7 +16,7 @@ Build in a fresh source checkout:
 Output:
 release/LumeDrive-0.8.0-Mac-Universal.zip
 release/LumeDrive-0.8.0-Mac-Universal.zip.sha256
-The ZIP contains LumeDrive-Mac/Lume Drive.app and README-MAC.txt in ten languages.
+The ZIP contains LumeDrive-Mac/Lume Drive.app, README-MAC.txt in ten languages, and the original Electron/Chromium licence notices.
 
 The build refuses existing staging/distribution directories. Use a fresh checkout rather than deleting another build's data. Dependencies are installed per target architecture. Architecture-specific prebuild resources remain identical across the two input bundles; distinct Electron binaries are combined with lipo. The final bundle receives an ad-hoc integrity signature after its content is complete. The former Windows re-packaging script was removed because it changed bundle content without native signing.
 
