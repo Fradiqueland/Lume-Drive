@@ -43,6 +43,8 @@ jobs:
             macos/evidence/native-smoke/smoke.json
             macos/evidence/native-smoke/failure.txt
             macos/evidence/native-smoke/main.png
+            macos/evidence/native-smoke/vault-write.json
+            macos/evidence/native-smoke/vault-read.json
           retention-days: 7
   intel:
     needs: build
@@ -73,4 +75,6 @@ jobs:
             macos/evidence/native-smoke/smoke.json
             macos/evidence/native-smoke/failure.txt
             macos/evidence/native-smoke/main.png
+            macos/evidence/native-smoke/vault-write.json
+            macos/evidence/native-smoke/vault-read.json
           retention-days: 7

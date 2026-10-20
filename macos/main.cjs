@@ -4,6 +4,9 @@ const fs=require('node:fs/promises'),path=require('node:path'),{pathToFileURL}=r
 const {Store,atomic,check,id,exists,hash,noLinks}=require('./store.cjs');const {Bridge}=require('./bridge.cjs');
 protocol.registerSchemesAsPrivileged([{scheme:'lume-preview',privileges:{standard:true,secure:true,stream:true,supportFetchAPI:true}}]);
 const smokeIndex=process.argv.indexOf('--smoke');const smoke=smokeIndex>=0;let evidence=smoke?path.resolve(process.argv[smokeIndex+1]):null;
+const vaultSmokeIndex=process.argv.indexOf('--smoke-vault');
+const vaultSmokePhase=vaultSmokeIndex>=0?process.argv[vaultSmokeIndex+1]:null;
+if(vaultSmokeIndex>=0&&(!smoke||!['write','read'].includes(vaultSmokePhase)))throw Error('Invalid isolated vault verification request');
 app.setName('Lume Drive');if(smoke)app.disableHardwareAcceleration();if(smoke)app.setPath('userData',path.join(evidence,'synthetic-profile'));
 if(!app.requestSingleInstanceLock()){app.quit();}else app.whenReady().then(start).catch(()=>{dialog.showErrorBox('Lume Drive','Could not open the local profile. Existing files were preserved.');app.exit(1);});
 let win,store,bridge,closing=false,busy=false,authorized=null,vault={accounts:[],selected:null},vaultLoaded=false,remote=[],channels=[],targets=[],nextOffset=0,more=false;const previews=new Map();
@@ -66,6 +69,22 @@ async function start(){
  ipcMain.handle('command',async(e,op,p)=>{check(e.sender===win.webContents&&e.senderFrame===win.webContents.mainFrame&&e.senderFrame.url===indexURL,'Invalid sender');check(typeof op==='string'&&JSON.stringify(p||{}).length<65536,'Invalid request');if(op==='cancel'){await bridge.cancel();authorized=null;remote=[];channels=[];targets=[];changed();return {ok:true};}if(op==='bootstrap')return {ok:true,result:await command(op,p)};if(busy)return {ok:false,error:t('Aguarda a conclusão ou interrompe a operação antes de fechar.')};busy=true;changed();try{const result=await command(op,p);return {ok:true,result,state:{...publicState(),busy:false}};}catch(error){if(['INTERRUPTED','SESSION_INVALID'].includes(error.code))authorized=null;return {ok:false,error:String(error.message).slice(0,1024)};}finally{busy=false;changed();}});
  Menu.setApplicationMenu(Menu.buildFromTemplate([{label:'Lume Drive',submenu:[{role:'about'},{type:'separator'},{role:'quit'}]},{role:'editMenu'},{role:'viewMenu'},{role:'windowMenu'}]));
  win.on('close',e=>{e.preventDefault();if(busy||closing)return;closing=true;(async()=>{await bridge.cancel();for(const token of [...previews.keys()])await closePreview(token);win.destroy();app.quit();})().catch(()=>{closing=false;dialog.showErrorBox('Lume Drive','Could not remove a temporary preview. Close the preview and try again.');});});app.on('window-all-closed',()=>{});app.on('second-instance',()=>{if(win){win.show();win.focus();}});
- await win.loadURL(indexURL);if(smoke)await runSmoke();
+ await win.loadURL(indexURL);if(smoke)await (vaultSmokePhase?runVaultSmoke(vaultSmokePhase):runSmoke());
+}
+async function runVaultSmoke(phase){
+ try{
+  check(smoke&&!authorized,'Vault verification must stay offline');
+  const fixture={accounts:[{id:'100000001',alias:'Native verification fixture',session:'SYNTHETIC-NOT-A-TELEGRAM-SESSION',storage:{id:'100000002',accessHash:'0',title:'Synthetic private channel'}}],selected:'100000001'};
+  await loadVault();
+  if(phase==='write'){
+   check(vault.accounts.length===0,'Verification profile must not contain accounts');
+   vault=fixture;await saveVault();
+  }else check(JSON.stringify(vault)===JSON.stringify(fixture),'Encrypted account did not survive restart and relocation');
+  const encrypted=await fs.readFile(path.join(store.root,'accounts.encrypted'));
+  check(encrypted.length>0&&!encrypted.includes(Buffer.from(fixture.accounts[0].session))&&!encrypted.includes(Buffer.from(fixture.accounts[0].alias)),'Vault contains unprotected fixture data');
+  check(!authorized,'Verification must not authorize a Telegram account');
+  await fs.writeFile(path.join(evidence,'vault-'+phase+'.json'),JSON.stringify({platform:process.platform,architecture:process.arch,phase,encrypted:true,persistedAcrossRestart:phase==='read',network:false,synthetic:true}));
+  await bridge.cancel();app.exit(0);
+ }catch(error){await fs.writeFile(path.join(evidence,'failure.txt'),String(error.stack));app.exit(1);}
 }
 async function runSmoke(){try{check((await bridge.call({op:'status'})).state==='disconnected','Adapter worker failed');const source=path.join(evidence,'example.txt');await fs.writeFile(source,'Lume Drive offline example');await store.import([source],null);await store.createFolder('Projects',null);changed();await new Promise(r=>setTimeout(r,500));const state=await win.webContents.executeJavaScript('({title:document.title, cards:document.querySelectorAll(".file").length, theme:document.documentElement.dataset.theme})');check(state.cards===2&&state.theme==='dark','UI verification failed');await fs.writeFile(path.join(evidence,'main.png'),(await win.webContents.capturePage()).toPNG());const checks=await win.webContents.executeJavaScript(`(async()=>{const checks=[];const card=document.querySelector('.file');card.click();if(!card.isConnected||!card.classList.contains('selected'))throw Error('Selection/double-click target lost');checks.push('selection retains DOM');document.getElementById('new').click();if(!document.querySelector('[data-action=add-account]'))throw Error('Missing account command');checks.push('New includes Telegram account');document.getElementById('new-menu').hidden=true;document.getElementById('settings').click();document.querySelector('[data-action=settings-backup]').click();if(!document.querySelector('[data-action=restore-backup]'))throw Error('Missing backup restore');document.getElementById('close-dialog').click();await new Promise(r=>setTimeout(r,30));for(const language of ['pt','en','es','fr','hi','ar','zh','bn','ru','id']){const r=await window.lume.call('settings',{language,theme:'dark'});if(!r.ok)throw Error(r.error);await new Promise(r=>setTimeout(r,20));if(document.documentElement.lang!==language)throw Error('Language update failed');if((document.documentElement.dir==='rtl')!==(language==='ar'))throw Error('RTL failed');}checks.push('10 languages and RTL');await window.lume.call('settings',{language:'en',theme:'dark'});return checks;})()`);await fs.writeFile(path.join(evidence,'smoke.json'),JSON.stringify({state,checks,network:false,platform:process.platform,architecture:process.arch}));app.exit(0);}catch(e){await fs.writeFile(path.join(evidence,'failure.txt'),String(e.stack));app.exit(1);}}

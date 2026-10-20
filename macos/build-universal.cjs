@@ -26,7 +26,7 @@ async function main(){
  await sign({app:output,platform:'darwin',identity:'-',identityValidation:false,preAutoEntitlements:false,optionsForFile:()=>({hardenedRuntime:false})});
  await exec('/usr/bin/codesign',['--verify','--deep','--strict',output]);
  const binary=path.join(output,'Contents','MacOS','Lume Drive');
- const {stdout}=await exec('/usr/bin/lipo',['-archs',binary]);
+ const {stdout}=await exec('/usr/bin/lipo',[binary,'-archs']);
  if(!stdout.includes('arm64')||!stdout.includes('x86_64'))throw new Error('Missing Universal architecture');
  await fs.mkdir(path.join(__dirname,'evidence'),{recursive:true});
  await fs.writeFile(path.join(__dirname,'evidence','universal-build.json'),JSON.stringify({architectures:stdout.trim(),platform:process.platform,minimumMacOS:'13.0',signature:'ad-hoc for native testing only',publisherSigned:false,notarized:false,liveTelegramTested:false},null,2));
